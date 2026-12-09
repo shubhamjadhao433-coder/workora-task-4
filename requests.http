@@ -1,0 +1,40 @@
+# Sample requests for the Quote Keeper API.
+# In VS Code, install the "REST Client" extension and click "Send Request" above a request.
+
+@base = http://localhost:3000
+
+### What the outside quote service answers (your server turns this into { text, author, source })
+GET https://dummyjson.com/quotes/random
+
+### A random quote from your server
+GET {{base}}/api/quotes/random
+
+### The quote of the day (the same all day)
+GET {{base}}/api/quotes/today
+
+### Save a quote
+POST {{base}}/api/favorites
+Content-Type: application/json
+
+{ "text": "Measure twice, cut once.", "author": "Proverb" }
+
+### The same words again, with other capitals and spaces: expect 409
+POST {{base}}/api/favorites
+Content-Type: application/json
+
+{ "text": "  measure TWICE cut once ", "author": "Proverb" }
+
+### No text: expect 400
+POST {{base}}/api/favorites
+Content-Type: application/json
+
+{ "text": "   ", "author": "Proverb" }
+
+### Every saved quote, newest first
+GET {{base}}/api/favorites
+
+### Search the saved quotes
+GET {{base}}/api/favorites?q=twice
+
+### Remove one (paste an id from the list above): expect 204, then 404 the second time
+DELETE {{base}}/api/favorites/PASTE-AN-ID

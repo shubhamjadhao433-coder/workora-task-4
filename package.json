@@ -1,0 +1,21 @@
+{
+  "name": "quote-keeper",
+  "version": "1.0.0",
+  "description": "Quotes from an outside API with a quote of the day and a saved list: an Express API with fetch() (Workora practice task)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node --check server.js && node --check store.js && node --check api/index.js",
+    "lint": "node --check server.js && node --check store.js && node --check api/index.js && node --check public/app.js && node --check check-api.mjs && node --check reset-data.js",
+    "check": "node check-api.mjs",
+    "reset": "node reset-data.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

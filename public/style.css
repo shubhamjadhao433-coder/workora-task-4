@@ -1,0 +1,121 @@
+/* Quote Keeper styles (all done). */
+
+:root {
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --ink: #1f2430;
+  --muted: #646b78;
+  --line: #e4e0d6;
+  --accent: #2f5d50;
+  --accent-dark: #244a40;
+  --accent-soft: #e4eee9;
+  --danger: #a23b2c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+
+.top { margin-bottom: 22px; }
+.top h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+.muted { color: var(--muted); margin: 4px 0 0; }
+
+.stage {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px 30px 18px;
+  box-shadow: 0 1px 2px rgba(31, 36, 48, 0.05), 0 8px 24px rgba(31, 36, 48, 0.04);
+}
+
+.label { margin: 0 0 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+.quote { margin: 0; }
+.quote blockquote {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.quote figcaption { margin-top: 12px; color: var(--muted); font-size: 1rem; }
+.quote figcaption:not(:empty)::before { content: "\2014\00a0"; }
+
+.stage-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.source { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px 16px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+button:hover:not(:disabled) { border-color: #c9c3b6; background: #faf9f6; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid rgba(47, 93, 80, 0.35); outline-offset: 2px; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+.status { min-height: 1.5em; margin: 12px 0 0; color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+
+.saved { margin-top: 34px; }
+.saved-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.saved-head h2 { margin: 0; font-size: 1.2rem; }
+.count { color: var(--muted); font-weight: 500; }
+
+.search input {
+  font: inherit;
+  width: min(280px, 100%);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.search input:focus { outline: 3px solid rgba(47, 93, 80, 0.25); border-color: var(--accent); }
+
+.saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.saved-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.saved-text { grid-column: 1; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.08rem; line-height: 1.4; overflow-wrap: anywhere; }
+.saved-meta { grid-column: 1; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 0.85rem; }
+.saved-author { font-weight: 600; color: var(--ink); }
+.saved-tools { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 4px; }
+
+button.link { border: 0; background: transparent; padding: 6px 10px; color: var(--accent); font-size: 0.88rem; }
+button.link:hover:not(:disabled) { background: var(--accent-soft); }
+button.link.remove { color: var(--danger); }
+button.link.remove:hover:not(:disabled) { background: #f8e9e6; }
+
+.empty { margin: 0; padding: 22px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .stage { padding: 22px 20px 14px; }
+  .saved-item { grid-template-columns: 1fr; }
+  .saved-tools { grid-column: 1; grid-row: auto; margin-left: -10px; }
+}

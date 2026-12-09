@@ -33,4 +33,4 @@ Every error comes back as JSON: `{ "error": "what went wrong" }`.
 
 ## Deploy on Vercel
 
-This project includes `api/index.js` and `vercel.json` so `/api/*` routes run through the Express serverless handler while static assets in `public/` are served directly. Note that on serverless hosting without an external database, `data/favorites.json` and `data/today.json` are stored in `/tmp` and reset across cold starts.
+`server.js` exports the Express `app` for Vercel's zero-config Express runtime while static files in `public/` are served directly. Note that on serverless hosting without an external database, `data/favorites.json` and `data/today.json` are stored in `/tmp` and reset across cold starts.

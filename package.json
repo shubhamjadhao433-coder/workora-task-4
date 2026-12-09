@@ -7,8 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build": "node --check server.js && node --check store.js && node --check api/index.js",
-    "lint": "node --check server.js && node --check store.js && node --check api/index.js && node --check public/app.js && node --check check-api.mjs && node --check reset-data.js",
+    "build": "node --check server.js && node --check store.js",
+    "lint": "node --check server.js && node --check store.js && node --check public/app.js && node --check check-api.mjs && node --check reset-data.js",
     "check": "node check-api.mjs",
     "reset": "node reset-data.js"
   },
